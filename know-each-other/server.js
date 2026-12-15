@@ -49,7 +49,7 @@ async function refresh(){if(!session||busy)return;try{var s=await api('state');m
 async function act(action,data){if(busy)return;busy=true;msg('');try{await api(action,data);mySelf=null;myGuess=null;await refresh();}catch(e){msg(e.message);}finally{busy=false;}}
 setInterval(refresh,1200);if(session)refresh();
 })();
-</script></body></html>\`;
+</script></body></html>`;
 function send(res,status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(data));}
 const server=http.createServer(async(req,res)=>{
  if(req.method==='GET'){if(req.url==='/health'){res.writeHead(200,{'Content-Type':'text/plain'});return res.end('ok');}res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});return res.end(page);}
