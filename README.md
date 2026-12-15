@@ -1,0 +1,2 @@
+# Mafia Online
+Run `npm start` with Node.js 18+. Open http://localhost:3000. For public multiplayer, deploy this directory as a Node web service (start command: npm start, port supplied by host). Share the resulting HTTPS URL. No dependencies or database needed. Rooms are in memory and disappear on server restart; use one server instance. No built-in voice chat: discuss aloud or in a separate call. Host can end a phase if a player is absent. This is a prototype, not a hardened production service.
