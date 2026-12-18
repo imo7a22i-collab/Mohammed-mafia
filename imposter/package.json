@@ -1,0 +1,9 @@
+{
+  "name": "imposter-game",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --check server.cjs"
+  }
+}
