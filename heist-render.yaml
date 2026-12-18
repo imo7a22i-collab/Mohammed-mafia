@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: mohammed-bank-heist
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: bank-heist
+    rootDir: heist
+    buildCommand: npm install --omit=dev && node --check server.cjs
+    startCommand: node server.cjs
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: crazy-auction-state
+          property: connectionString
