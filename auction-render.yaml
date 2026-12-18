@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: mohammed-crazy-auction
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: crazy-auction
+    rootDir: auction
+    buildCommand: npm install --omit=dev && node --check server.cjs
+    startCommand: node server.cjs
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: crazy-auction-state
+          property: connectionString
+databases:
+  - name: crazy-auction-state
+    plan: free
+    region: frankfurt
+    databaseName: crazy_auction_state
+    user: crazy_auction_state_user
+    postgresMajorVersion: '18'
+    ipAllowList: []
