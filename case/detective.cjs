@@ -38,11 +38,11 @@ function finish(r){const actual=canonical(r.culprits),innocents=r.players.filter
 function due(r){return phases.includes(r.phase)&&Date.now()>=r.until}
 function tick(r){if(due(r))advance(r)}
 function validVote(r,ids){return Array.isArray(ids)&&ids.length>=1&&ids.length<=2&&new Set(ids).size===ids.length&&ids.every(x=>candidates(r).includes(x))&&(!ids.includes(npc)||ids.length===1)}
-function ready(r,p){r.ready[p.id]=true;if(r.players.every(x=>r.ready[x.id]))advance(r)}
+function markReady(r,p){r.ready[p.id]=true;if(r.players.every(x=>r.ready[x.id]))advance(r)}
 function play(r,p,d){if(d.round!==r.round||!phases.includes(r.phase))throw Error('المرحلة غير متاحة');const guilty=r.culprits.includes(p.pid);
 if(d.action==='chat'){const msg=String(d.message||'').trim().slice(0,180);if(!msg||Date.now()-p.lastChat<800)throw Error('انتظر لحظة');p.lastChat=Date.now();r.chat.push({seq:++r.seq,name:p.name,message:msg,time:Date.now()});r.chat=r.chat.slice(-40)}
 else if(d.action==='solve'){if(r.phase!=='investigate'||r.solved[p.id])throw Error('التحدي غير متاح');if(Date.now()-p.lastTry<1000)throw Error('انتظر لحظة');p.lastTry=Date.now();if(String(d.answer)!==r.puzzles[p.role].answer){r.feedback[p.id]='❌ حاول مرة أخرى';return}r.solved[p.id]=true;r.feedback[p.id]='✅ حصلت على تقرير خاص';p.score++}
-else if(d.action==='ready'){if(r.phase==='vote')throw Error('صوّت أولاً');if(r.phase==='investigate'&&!r.solved[p.id])throw Error('حل تحديك أو انتظر انتهاء الوقت');ready(r,p)}
+else if(d.action==='ready'){if(r.phase==='vote')throw Error('صوّت أولاً');if(r.phase==='investigate'&&!r.solved[p.id])throw Error('حل تحديك أو انتظر انتهاء الوقت');markReady(r,p)}
 else if(d.action==='poll'){if(r.phase!=='interrogate'||!validVote(r,d.targets))throw Error('اختر مشتبهاً أو اثنين');r.poll[p.id]=d.targets}
 else if(d.action==='ask'){if(r.phase!=='interrogate'||r.askUsed[p.id])throw Error('استجواب واحد لكل لاعب');const t=r.players.find(x=>x.pid===d.target&&x!==p),q=String(d.message||'').trim().slice(0,120);if(!t||!q)throw Error('اختر لاعباً واكتب سؤالاً');r.askUsed[p.id]=true;r.questions.push({id:crypto.randomUUID(),from:p.id,to:t.id,q,a:null})}
 else if(d.action==='reply'){const q=r.questions.find(x=>x.id===d.id&&x.to===p.id&&!x.a),a=String(d.message||'').trim().slice(0,150);if(!q||!a)throw Error('اكتب إجابة');q.a=a}
